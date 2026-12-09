@@ -1,5 +1,7 @@
 <Solution>
   <Folder Name="/all projects/">
+    <Project Path="all projects/Banking_App/Banking_App.csproj" />
     <Project Path="all projects/Calculator_App/Calculator_App.csproj" />
   </Folder>
+  <Folder Name="/all projects/Banking_App/" />
 </Solution>
