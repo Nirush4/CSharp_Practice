@@ -4,4 +4,5 @@
     <Project Path="all projects/Calculator_App/Calculator_App.csproj" />
   </Folder>
   <Folder Name="/all projects/Banking_App/" />
+  <Project Path="all projects/FileHandling/FileHandling.csproj" />
 </Solution>

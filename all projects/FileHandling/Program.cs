@@ -1,0 +1,72 @@
+﻿
+using System.Data;
+
+
+// Imp! Create, Read, Append, and  Delete file
+
+string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "data");
+string filePath = Path.Combine(folderPath, "notes.txt");
+
+// Ensure the directory exists before writing to a file inside it
+Directory.CreateDirectory(folderPath);
+
+// imp! 1. Create / Overwrite a File (File.WriteAllText)
+
+try
+{
+    string content = "First line of notes\n";
+    File.WriteAllText(filePath, content);
+    Console.WriteLine("File created/written successfully.");
+}
+catch (UnauthorizedAccessException ex)
+{
+    Console.WriteLine($"Permission denied: {ex.Message}");
+}
+
+
+// imp! 2. Read a File (File.ReadAllText / File.ReadAllLines)
+
+try
+{
+    if (!File.Exists(filePath))
+    {
+        Console.WriteLine("File does not exist yet.");
+        return;
+    }
+
+    string text = File.ReadAllText(filePath);
+    Console.WriteLine("File contents:");
+    Console.WriteLine(text);
+}
+catch (UnauthorizedAccessException ex)
+{
+    Console.WriteLine($"Permission denied reading file: {ex.Message}");
+}
+
+
+// Imp! Get some information about the file
+
+// const string FILEPATH = "/Users/nirushanrajamanoharan/Downloads/2026-09-04_arbeidskrav-modul-1_python.pdf";
+
+// Console.WriteLine(File.GetCreationTime(FILEPATH));
+// Console.WriteLine(File.GetLastAccessTime(FILEPATH));
+
+// try
+// {
+//     FileInfo fi = new FileInfo(FILEPATH);
+//     Console.WriteLine($"Created:  {fi.CreationTime}");
+//     Console.WriteLine($"Modified: {fi.LastWriteTime}");
+//     Console.WriteLine($"Size:     {fi.Length}");
+//     Console.WriteLine($"Dir:      {fi.Directory}");
+//     Console.WriteLine($"ReadOnly: {fi.IsReadOnly}");
+
+//     DateTime targetDate = new DateTime(2026, 8, 4, 12, 0, 0, DateTimeKind.Local);
+//     File.SetLastWriteTime(FILEPATH, targetDate);
+
+//     fi.Refresh(); // Refresh cached FileInfo properties after modifying the file
+//     Console.WriteLine($"New Modified: {fi.LastWriteTime}");
+// }
+// catch (Exception e)
+// {
+//     Console.WriteLine($"Error: {e.Message}");
+// }
