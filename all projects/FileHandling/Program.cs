@@ -2,7 +2,7 @@
 using System.Data;
 
 
-// Imp! Create, Read, Append, and  Delete file
+// Create, Read, Append, and  Delete file
 
 string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "data");
 string filePath = Path.Combine(folderPath, "notes.txt");
@@ -10,7 +10,7 @@ string filePath = Path.Combine(folderPath, "notes.txt");
 // Ensure the directory exists before writing to a file inside it
 Directory.CreateDirectory(folderPath);
 
-// imp! 1. Create / Overwrite a File (File.WriteAllText)
+// 1. Create / Overwrite a File (File.WriteAllText)
 
 try
 {
@@ -24,7 +24,7 @@ catch (UnauthorizedAccessException ex)
 }
 
 
-// imp! 2. Read a File (File.ReadAllText / File.ReadAllLines)
+// 2. Read a File (File.ReadAllText / File.ReadAllLines)
 
 try
 {
@@ -43,7 +43,7 @@ catch (UnauthorizedAccessException ex)
     Console.WriteLine($"Permission denied reading file: {ex.Message}");
 }
 
-// imp! 3. Append to a File (File.AppendAllText)
+// 3. Append to a File (File.AppendAllText)
 
 try
 {
@@ -54,12 +54,31 @@ try
     }
     File.AppendAllText(filePath, "Appended line\n");
     Console.WriteLine("Text appended successfully");
-}catch(UnauthorizedAccessException e)
+}catch(UnauthorizedAccessException ex)
 {
-    Console.WriteLine($"Permission denied appending to fle {e.Message}");
+    Console.WriteLine($"Permission denied appending to fle {ex.Message}");
 }
 
-// Imp! Get some information about the file
+
+// 4. Delete a File (File.Delete)
+
+try
+{
+    if (File.Exists(filePath))
+    {
+        File.Delete(filePath);
+        Console.WriteLine("File deleted successfully");
+    }
+    else
+    {
+        Console.WriteLine("Nothing to delete; file was not found.");
+    }
+}catch(UnauthorizedAccessException ex)
+{
+    Console.WriteLine($"Permission denied deleting file: {ex.Message}");
+}
+
+// Get some information about the file
 
 // const string FILEPATH = "/Users/nirushanrajamanoharan/Downloads/2026-09-04_arbeidskrav-modul-1_python.pdf";
 
