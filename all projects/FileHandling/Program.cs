@@ -43,6 +43,21 @@ catch (UnauthorizedAccessException ex)
     Console.WriteLine($"Permission denied reading file: {ex.Message}");
 }
 
+// imp! 3. Append to a File (File.AppendAllText)
+
+try
+{
+    string? parentDir = Path.GetDirectoryName(filePath);
+    if (!string.IsNullOrEmpty(parentDir))
+    {
+        Directory.CreateDirectory(parentDir);
+    }
+    File.AppendAllText(filePath, "Appended line\n");
+    Console.WriteLine("Text appended successfully");
+}catch(UnauthorizedAccessException e)
+{
+    Console.WriteLine($"Permission denied appending to fle {e.Message}");
+}
 
 // Imp! Get some information about the file
 
