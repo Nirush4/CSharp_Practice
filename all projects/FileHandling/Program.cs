@@ -80,27 +80,27 @@ try
 
 // Get some information about the file
 
-// const string FILEPATH = "/Users/nirushanrajamanoharan/Downloads/2026-09-04_arbeidskrav-modul-1_python.pdf";
+const string FilePath = "/Users/nirushanrajamanoharan/Downloads/2026-09-04_arbeidskrav-modul-1_python.pdf";
 
-// Console.WriteLine(File.GetCreationTime(FILEPATH));
-// Console.WriteLine(File.GetLastAccessTime(FILEPATH));
+Console.WriteLine(File.GetCreationTime(FilePath));
+Console.WriteLine(File.GetLastAccessTime(FilePath));
 
-// try
-// {
-//     FileInfo fi = new FileInfo(FILEPATH);
-//     Console.WriteLine($"Created:  {fi.CreationTime}");
-//     Console.WriteLine($"Modified: {fi.LastWriteTime}");
-//     Console.WriteLine($"Size:     {fi.Length}");
-//     Console.WriteLine($"Dir:      {fi.Directory}");
-//     Console.WriteLine($"ReadOnly: {fi.IsReadOnly}");
+try
+{
+    FileInfo fi = new FileInfo(FilePath);
+    Console.WriteLine($"Created:  {fi.CreationTime}");
+    Console.WriteLine($"Modified: {fi.LastWriteTime}");
+    Console.WriteLine($"Size:     {fi.Length}");
+    Console.WriteLine($"Dir:      {fi.Directory}");
+    Console.WriteLine($"ReadOnly: {fi.IsReadOnly}");
 
-//     DateTime targetDate = new DateTime(2026, 8, 4, 12, 0, 0, DateTimeKind.Local);
-//     File.SetLastWriteTime(FILEPATH, targetDate);
+    DateTime targetDate = new DateTime(2026, 8, 4, 12, 0, 0, DateTimeKind.Local);
+    File.SetLastWriteTime(FilePath, targetDate);
 
-//     fi.Refresh(); // Refresh cached FileInfo properties after modifying the file
-//     Console.WriteLine($"New Modified: {fi.LastWriteTime}");
-// }
-// catch (Exception e)
-// {
-//     Console.WriteLine($"Error: {e.Message}");
-// }
+    fi.Refresh(); // Refresh cached FileInfo properties after modifying the file
+    Console.WriteLine($"New Modified: {fi.LastWriteTime}");
+}
+catch (Exception e)
+{
+    Console.WriteLine($"Error: {e.Message}");
+}
