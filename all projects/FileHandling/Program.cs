@@ -1,5 +1,6 @@
 ﻿
 using System.Data;
+using System.Linq;
 
 
 // Create, Read, Append, and  Delete file
@@ -103,4 +104,27 @@ try
 catch (Exception e)
 {
     Console.WriteLine($"Error: {e.Message}");
+}
+
+
+while(true)
+{
+    Console.Write("Enter your name: ");
+    string? name = Console.ReadLine()?.Trim();
+
+    if (string.IsNullOrWhiteSpace(name))
+    {
+        Console.WriteLine("Error: Name cannot be empty.");
+        continue;
+    }
+
+    if (name.Any(char.IsDigit))
+    {
+        Console.WriteLine("Error: Name cannot contain numbers.");
+        continue;
+    }
+
+    Console.WriteLine($"Hello {name}");
+    break;
+
 }
