@@ -1,7 +1,7 @@
 ﻿using System; // Provides basic console I/O (Console.WriteLine, Console.ReadLine)
 using System.Collections.Generic; // Provides generic collections like Dictionary<TKey, TValue>
 
-namespace ConsoleApp1 // Groups related classes under one project namespace
+namespace Banking_App // Groups related classes under one project namespace
 {
     internal class Program // Entry-point class for the console application
     {
