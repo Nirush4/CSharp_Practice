@@ -5,4 +5,5 @@
   </Folder>
   <Folder Name="/all projects/Banking_App/" />
   <Project Path="all projects/FileHandling/FileHandling.csproj" />
+  <Project Path="all projects/OPPS/OPPS.csproj" />
 </Solution>
