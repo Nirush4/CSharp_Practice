@@ -5,24 +5,24 @@ namespace OPPS;
 class Program
 {
     static void Main(string[] args)
-
     {
-         Circle circle = new Circle(7);
+        // Create a Circle with radius 7 and print its radius and calculated area.
+        Circle circle = new Circle(7);
 
-         Console.WriteLine(circle.Radius);
-         Console.WriteLine(circle.GetArea());
+        Console.WriteLine(circle.Radius);
+        Console.WriteLine(circle.GetArea());
 
+        // Create a full-time employee with 190 hours; populate fields before summing salary.
+        FullTime Sam = new FullTime(190);
+        Sam.CalculateSalaryWithoutIncentive(); // Sets SalaryWithoutIncentive (190 * 300).
+        Sam.CalculateIncentive();              // Sets Incentive (2000, since 190 > 180).
+        Console.WriteLine(Sam.CalculateTotalSalary());
 
-         FullTime Sam = new FullTime(190);
-         Sam.CalculateSalaryWithoutIncentive();
-         Sam.CalculateIncentive();
-         Console.WriteLine(Sam.CalculateTotalSalary());
-
-         PartTime Victor = new PartTime(190,2);
-         Victor.CalculateSalaryWithoutIncentive();
-         Victor.CalculateIncentive();
-         Victor.CalculateLOP();
-         Console.WriteLine(Victor.CalculateTotalSalary());
-
+        // Create a part-time employee with 190 hours and 2 leaves (LOP deductions).
+        PartTime Victor = new PartTime(190, 2);
+        Victor.CalculateSalaryWithoutIncentive(); // Sets SalaryWithoutIncentive (190 * 150).
+        Victor.CalculateIncentive();              // Sets Incentive (1000, since 190 > 180).
+        Victor.CalculateLOP();                    // Sets TotalLOP (2 * 600).
+        Console.WriteLine(Victor.CalculateTotalSalary());
     }
 }
