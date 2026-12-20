@@ -1,3 +1,7 @@
+using System;
+
+namespace OPPS;
+
 // Base class representing a full-time employee's pay and salary calculations.
 public class FullTime
 {
