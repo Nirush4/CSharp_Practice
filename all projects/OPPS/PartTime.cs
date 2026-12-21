@@ -1,3 +1,5 @@
+namespace OPPS;
+
 // Derived class representing a part-time employee with leave deductions (LOP = Loss of Pay).
 public class PartTime : FullTime
 {
@@ -38,7 +40,6 @@ public class PartTime : FullTime
     {
         return TotalLOP = Leaves * 600;
     }
-
 
     // Applies incentive and subtracts LOP deductions from the base salary.
     public override int CalculateTotalSalary()
