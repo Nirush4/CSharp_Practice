@@ -3,7 +3,7 @@ using System;
 namespace OPPS;
 
 // Base class representing a full-time employee's pay and salary calculations.
-public class FullTime(int totalHours)
+public class FullTime
 {
     // Expression-bodied virtual property returning the default hourly rate.
     public virtual int BasePay => 300;
@@ -11,8 +11,14 @@ public class FullTime(int totalHours)
     // Protected so derived classes (like PartTime) can update the bonus amount.
     protected int Incentive;
     public int SalaryWithoutIncentive;
-    public int TotalHours = totalHours;
+    public int TotalHours;
     public int TotalSalary;
+
+    // Initializes a full-time employee with their logged hours.
+    public FullTime(int totalHours)
+    {
+        TotalHours = totalHours;
+    }
 
     // Awards a 2000 incentive if hours exceed 180; otherwise 0.
     public virtual int CalculateIncentive()
