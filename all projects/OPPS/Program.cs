@@ -7,10 +7,9 @@ class Program
     static void Main(string[] args)
     {
         // Create a Circle with radius 7 and print its radius and calculated area.
-        Circle circle = new Circle(7);
-
-        Console.WriteLine(circle.Radius);
-        Console.WriteLine(circle.GetArea());
+        Circle circle = new Circle();
+        circle.DrawShape();
+        Shape.Greeting();
 
         // Create a full-time employee with 190 hours; populate fields before summing salary.
         FullTime Sam = new FullTime(190);

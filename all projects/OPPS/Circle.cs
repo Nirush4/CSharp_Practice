@@ -1,16 +1,14 @@
-public class Circle
+namespace OPPS;
+public class Circle : Shape
 {
-    public double Radius { get; set; }
-
-    private double Pi = 3.15;
-    public Circle(double radius)
+    public override void DrawShape()
     {
-        Radius = radius;
+       Console.WriteLine("We are drawing a circle");
     }
 
-    public double GetArea()
+    public double AreaOfCircle(int radius)
     {
-        return Pi * Radius * Radius;
+        return 3.14 * radius * radius;
     }
 
 }
