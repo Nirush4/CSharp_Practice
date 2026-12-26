@@ -6,10 +6,6 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Create a Circle with radius 7 and print its radius and calculated area.
-        Circle circle = new Circle();
-        circle.DrawShape();
-        Shape.Greeting();
 
         // Create a full-time employee with 190 hours; populate fields before summing salary.
         FullTime Sam = new FullTime(190);
@@ -23,5 +19,15 @@ class Program
         Victor.CalculateIncentive();              // Sets Incentive (1000, since 190 > 180).
         Victor.CalculateLOP();                    // Sets TotalLOP (2 * 600).
         Console.WriteLine(Victor.CalculateTotalSalary());
+
+
+         // Create a Circle with radius 7 and print its radius and calculated area.
+        Circle circle = new Circle();
+        circle.DrawShape();
+        Shape.Greeting();
+
+        var something = new ReturnSomething();
+        Console.WriteLine(ReturnSomething.ReturnSomethingValue(6));
+        Console.WriteLine(ReturnSomething.ReturnSomethingValue("John"));
     }
 }
