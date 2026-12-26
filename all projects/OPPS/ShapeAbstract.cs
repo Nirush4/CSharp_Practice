@@ -1,6 +1,6 @@
 
 namespace OPPS;
-public abstract class Shape
+public abstract class ShapeAbstract
 {
     public abstract void DrawShape();
 

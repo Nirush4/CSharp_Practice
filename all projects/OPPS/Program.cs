@@ -22,12 +22,12 @@ class Program
 
 
          // Create a Circle with radius 7 and print its radius and calculated area.
-        Circle circle = new Circle();
+        CircleAbstract circle = new CircleAbstract();
         circle.DrawShape();
-        Shape.Greeting();
+        ShapeAbstract.Greeting();
 
         var something = new ReturnSomething();
         Console.WriteLine(ReturnSomething.ReturnSomethingValue(6));
-        Console.WriteLine(ReturnSomething.ReturnSomethingValue("John"));
+        Console.WriteLine(ReturnSomething.ReturnSomethingValue("Peter"));
     }
 }

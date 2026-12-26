@@ -1,5 +1,5 @@
 namespace OPPS;
-public class Circle : Shape
+public class CircleAbstract : ShapeAbstract
 {
     public override void DrawShape()
     {
