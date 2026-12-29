@@ -39,7 +39,6 @@ public class FullTime
         return SalaryWithoutIncentive = BasePay * TotalHours;
     }
 
-    // Returns the sum of the previously calculated base salary and incentive.
     public virtual int CalculateTotalSalary()
     {
         return SalaryWithoutIncentive + Incentive;
