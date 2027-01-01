@@ -33,7 +33,7 @@ public class FullTime
         }
     }
 
-
+    // Calculates and stores base pay before incentives.
     public virtual int CalculateSalaryWithoutIncentive()
     {
         return SalaryWithoutIncentive = BasePay * TotalHours;
